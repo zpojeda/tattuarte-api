@@ -26,6 +26,28 @@ app.get('/conexion', async (req, res) => {
     }
 });
 
+app.get('/tatuajes', async (req, res) => {
+    try {
+        
+        const [filas] = await pool.query(
+            'select * from tatuajes'
+        );
+        res.json(filas);
+
+    } catch (error){
+        console.log(error);
+        res.status(500).json({
+            mensaje:'Error al consultar tatuajes'
+        });
+    }
+});
+
+
+
+
+
+
+
 
 app.listen(3000, () =>{
     console.log('Servidor funcionando en el puerto 3000')
