@@ -26,6 +26,7 @@ app.get('/conexion', async (req, res) => {
     }
 });
 
+// ================== GET
 app.get('/tatuajes', async (req, res) => {
     try {
         
@@ -42,6 +43,29 @@ app.get('/tatuajes', async (req, res) => {
     }
 });
 
+// ===== GET por ID
+
+app.get('/tatuajes/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const [filas] = await pool.query(
+            'select * from tatuajes where id = ?' , [id]
+        );
+
+        if (filas.length === 0) {
+            return res.status(404).json({
+                mensaje: 'Tatuaje no encontrado'
+            });
+        }
+        res.json(filas[0]);
+
+    } catch (error){
+        console.log(error);
+        res.status(500).json({
+            mensaje:'Error al consultar tatuaje por id '
+        });
+    }
+});
 
 
 
